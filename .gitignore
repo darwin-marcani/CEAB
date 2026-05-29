@@ -1,0 +1,4 @@
+ceab-backend/vendor/
+ceab-backend/.env
+ceab-frontend/node_modules/
+.env
