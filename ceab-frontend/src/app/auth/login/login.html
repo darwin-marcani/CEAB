@@ -1,0 +1,39 @@
+<!-- Contenedor principal del login -->
+<div class="login-container">
+  <mat-card class="login-card">
+
+    <!-- Encabezado con título y subtítulo -->
+    <mat-card-header>
+      <mat-card-title>CEAB</mat-card-title>
+      <mat-card-subtitle>Sistema de Gestión de Almacén y Ventas</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="login-form" (ngSubmit)="iniciarSesion()">
+
+        <!-- Campo de usuario - ngModel conecta con la variable usuario en login.ts -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Usuario</mat-label>
+          <input matInput placeholder="Ingrese su usuario" [(ngModel)]="usuario" name="usuario">
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        <!-- Campo de contraseña - ngModel conecta con la variable password en login.ts -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" placeholder="Ingrese su contraseña" [(ngModel)]="password" name="password">
+          <mat-icon matSuffix>lock</mat-icon>
+        </mat-form-field>
+
+        <p *ngIf="mensajeError" class="mensaje-error">{{ mensajeError }}</p>
+
+        <!-- Botón que llama a la función iniciarSesion() en login.ts -->
+        <button mat-raised-button color="primary" class="full-width" type="submit" [disabled]="cargando">
+          {{ cargando ? 'Ingresando...' : 'Iniciar Sesión' }}
+        </button>
+
+      </form>
+    </mat-card-content>
+
+  </mat-card>
+</div>

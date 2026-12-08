@@ -1,0 +1,251 @@
+<div class="contenedor">
+  <mat-card class="tarjeta-seccion">
+    <mat-card-header>
+      <mat-card-title>Gestión de Usuarios y Roles</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Mensaje de éxito -->
+      <div *ngIf="mensaje" class="mensaje-exito">{{ mensaje }}</div>
+
+      <!-- Mensaje de error -->
+      <div *ngIf="error" class="mensaje-error">{{ error }}</div>
+
+      <!-- Sección de Crear/Editar Usuario -->
+      <div class="seccion">
+        <h2>{{ editando ? 'Editar Usuario' : 'Crear Nuevo Usuario' }}</h2>
+
+        <form (ngSubmit)="editando ? actualizarUsuario() : crearUsuario()" class="formulario">
+          <!-- Fila 1: Usuario y Contraseña -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Usuario</mat-label>
+              <input matInput name="usuario" [(ngModel)]="nuevoUsuario.usuario" 
+                     [attr.readonly]="editando ? true : null" 
+                     placeholder="Ej: juan_perez" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>{{ editando ? 'Contraseña (dejar en blanco para no cambiar)' : 'Contraseña' }}</mat-label>
+              <input matInput [type]="ocultarPassword ? 'password' : 'text'" name="password" 
+                     [(ngModel)]="nuevoUsuario.password" placeholder="Mínimo 6 caracteres">
+              <button mat-icon-button matSuffix (click)="ocultarPassword = !ocultarPassword" type="button">
+                <mat-icon>{{ ocultarPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
+
+          <!-- Fila 2: Nombre completo y DNI -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Nombre completo</mat-label>
+              <input matInput name="nombre_completo" [(ngModel)]="nuevoUsuario.nombre_completo" 
+                     placeholder="Ej: Juan Pérez López" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>DNI</mat-label>
+              <input matInput name="dni" [(ngModel)]="nuevoUsuario.dni" 
+                     placeholder="Ej: 12345678-A" required>
+            </mat-form-field>
+          </div>
+
+          <!-- Fila 3: Rol y Correo -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Rol</mat-label>
+              <mat-select name="rol" [(ngModel)]="nuevoUsuario.rol" required>
+                <mat-option *ngFor="let rol of roles" [value]="rol.nombre">
+                  {{ rol.nombre | uppercase }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput type="email" name="correo" [(ngModel)]="nuevoUsuario.correo" 
+                     placeholder="correo@ejemplo.com">
+            </mat-form-field>
+          </div>
+
+          <!-- Fila 4: Teléfono, Dirección y Edad -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Teléfono</mat-label>
+              <input matInput name="telefono" [(ngModel)]="nuevoUsuario.telefono" 
+                     placeholder="Ej: 71234567">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-grande">
+              <mat-label>Dirección</mat-label>
+              <input matInput name="direccion" [(ngModel)]="nuevoUsuario.direccion" 
+                     placeholder="Ej: Calle Principal 123">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Edad</mat-label>
+              <input matInput type="number" name="edad" min="0" max="120" [(ngModel)]="nuevoUsuario.edad">
+            </mat-form-field>
+          </div>
+
+          <!-- Sección de Módulos de Acceso -->
+          <div class="permisos-seccion">
+            <h3 class="permisos-titulo">Accesos permitidos a módulos</h3>
+
+            <div class="permisos-lista">
+              <mat-checkbox name="modUsuarios" [(ngModel)]="nuevoUsuario.modulos.usuarios" color="primary">
+                Usuarios y Roles
+              </mat-checkbox>
+              <mat-checkbox name="modProveedores" [(ngModel)]="nuevoUsuario.modulos.proveedores" color="primary">
+                Proveedores
+              </mat-checkbox>
+              <mat-checkbox name="modSuministros" [(ngModel)]="nuevoUsuario.modulos.suministros" color="primary">
+                Suministros
+              </mat-checkbox>
+              <mat-checkbox name="modProductos" [(ngModel)]="nuevoUsuario.modulos.productos" color="primary">
+                Productos (Catálogo)
+              </mat-checkbox>
+              <mat-checkbox name="modClientes" [(ngModel)]="nuevoUsuario.modulos.clientes" color="primary">
+                Clientes
+              </mat-checkbox>
+              <mat-checkbox name="modVentas" [(ngModel)]="nuevoUsuario.modulos.ventas" color="primary">
+                Ventas (Facturación)
+              </mat-checkbox>
+
+              <div class="reportes-subseccion">
+                <span class="reportes-tag">Control de Reportes Avanzados</span>
+                <mat-checkbox name="repVentasGen" [(ngModel)]="nuevoUsuario.modulos.rep_ventas" color="primary">
+                  Reporte: Ventas Generales e Ingresos
+                </mat-checkbox>
+                <mat-checkbox name="repVentasUser" [(ngModel)]="nuevoUsuario.modulos.rep_ventas_usuario" color="primary">
+                  Reporte: Desempeño por Vendedor
+                </mat-checkbox>
+                <mat-checkbox name="repAlmacen" [(ngModel)]="nuevoUsuario.modulos.rep_almacen" color="primary">
+                  Reporte: Niveles de Stock e Insumos
+                </mat-checkbox>
+                <mat-checkbox name="repMermas" [(ngModel)]="nuevoUsuario.modulos.rep_mermas" color="primary">
+                  Reporte: Mermas y Desperdicios
+                </mat-checkbox>
+                <mat-checkbox name="repProductos" [(ngModel)]="nuevoUsuario.modulos.rep_productos" color="primary">
+                  Reporte: Rotación de Productos
+                </mat-checkbox>
+                <mat-checkbox name="repProveedores" [(ngModel)]="nuevoUsuario.modulos.rep_proveedores" color="primary">
+                  Reporte: Compras a Proveedores
+                </mat-checkbox>
+                <mat-checkbox name="repCaja" [(ngModel)]="nuevoUsuario.modulos.rep_caja" color="primary">
+                  Reporte: Arqueos y Cierres de Caja
+                </mat-checkbox>
+                <mat-checkbox name="repUsuarios" [(ngModel)]="nuevoUsuario.modulos.rep_usuarios" color="primary">
+                  Reporte: Logs de Auditoría y Seguridad
+                </mat-checkbox>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="botones-contenedor">
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon>{{ editando ? 'save' : 'person_add' }}</mat-icon>
+              {{ cargando ? 'Guardando...' : (editando ? 'Guardar cambios' : 'Crear usuario') }}
+            </button>
+            <button *ngIf="editando" mat-stroked-button color="basic" type="button" [disabled]="cargando" (click)="cancelarEdicion()">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Sección de Crear Rol -->
+      <div class="seccion">
+        <h2>Crear Nuevo Rol</h2>
+
+        <form (ngSubmit)="crearRol()" class="formulario">
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Nombre del rol</mat-label>
+              <input matInput name="nombreRol" [(ngModel)]="nuevoRol.nombre" 
+                     placeholder="Ej: supervisor" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Descripción</mat-label>
+              <input matInput name="descripcionRol" [(ngModel)]="nuevoRol.descripcion" 
+                     placeholder="Descripción del rol">
+            </mat-form-field>
+          </div>
+
+          <button mat-raised-button color="accent" type="submit" [disabled]="cargando">
+            <mat-icon>add</mat-icon>
+            {{ cargando ? 'Creando...' : 'Crear rol' }}
+          </button>
+        </form>
+      </div>
+
+      <!-- Tabla de Usuarios -->
+      <div class="seccion">
+        <h2>Usuarios del Sistema</h2>
+
+        <div *ngIf="cargandoDatos" class="cargando">Cargando usuarios...</div>
+
+        <table *ngIf="!cargandoDatos && usuarios.length > 0" class="tabla">
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Nombre</th>
+              <th>Rol</th>
+              <th>Correo</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let usuario of usuarios">
+              <td>{{ usuario.usuario }}</td>
+              <td>{{ usuario.nombre_completo }}</td>
+              <td><span class="badge">{{ usuario.rol | uppercase }}</span></td>
+              <td>{{ usuario.correo || '-' }}</td>
+              <td>
+                <button mat-icon-button color="primary" (click)="seleccionarUsuario(usuario)" title="Editar">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="eliminarUsuario(usuario)" title="Eliminar">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p *ngIf="!cargandoDatos && usuarios.length === 0" class="sin-datos">No hay usuarios registrados</p>
+      </div>
+
+      <!-- Tabla de Roles -->
+      <div class="seccion">
+        <h2>Roles del Sistema</h2>
+
+        <table *ngIf="roles.length > 0" class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rol of roles">
+              <td>{{ rol.nombre | uppercase }}</td>
+              <td>{{ rol.descripcion || '-' }}</td>
+              <td>
+                <button mat-icon-button color="warn" (click)="eliminarRol(rol)" title="Eliminar" 
+                        [disabled]="usuarios.some(u => u.rol === rol.nombre)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p *ngIf="roles.length === 0" class="sin-datos">No hay roles registrados</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

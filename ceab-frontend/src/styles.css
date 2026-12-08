@@ -1,0 +1,57 @@
+/* =============================================
+   VARIABLES GLOBALES - CEAB
+   Aquí se definen los colores, fuentes y 
+   tamaños de toda la aplicación.
+   Si el cliente quiere cambiar algo, 
+   solo se modifica aquí.
+============================================= */
+:root {
+  /* Colores principales - basados en UDABOL */
+--color-primario: #1a7a4a;
+--color-primario-oscuro: #145e38;
+--color-primario-claro: #e8f5ee;
+--color-secundario: #ffffff;
+--color-fondo: #f0f4f1;
+--color-texto: #1a1a1a;
+--color-texto-claro: #666666;
+--color-borde: #c8e0d2;
+--color-error: #d32f2f;
+--color-exito: #388e3c;
+
+  /* Fuentes */
+  --fuente-principal: 'Roboto', sans-serif;
+  --tamanio-titulo: 28px;
+  --tamanio-subtitulo: 18px;
+  --tamanio-texto: 14px;
+  --tamanio-pequeño: 12px;
+
+  /* Espaciados */
+  --espaciado-pequeño: 8px;
+  --espaciado-medio: 16px;
+  --espaciado-grande: 24px;
+
+  /* Bordes */
+  --radio-borde: 8px;
+
+  /* Sombras */
+  --sombra-card: 0 2px 8px rgba(0,0,0,0.1);
+
+  /* Menú lateral */
+  --ancho-menu: 220px;
+
+  /* Barra superior */
+  --alto-toolbar: 64px;
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fuente-principal);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}

@@ -1,0 +1,57 @@
+/* Contenedor principal - centra todo en la pantalla */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: var(--color-fondo);
+}
+
+/* Tarjeta del formulario */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--espaciado-grande);
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-card);
+}
+
+/* Título CEAB */
+mat-card-title {
+  font-size: var(--tamanio-titulo);
+  font-weight: bold;
+  color: var(--color-primario);
+}
+
+/* Subtítulo */
+mat-card-subtitle {
+  font-size: var(--tamanio-texto);
+  margin-top: var(--espaciado-pequeño);
+  color: var(--color-texto-claro);
+}
+
+/* Formulario - apila los campos verticalmente */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-medio);
+  margin-top: var(--espaciado-grande);
+}
+
+/* Hace que los campos y botón ocupen todo el ancho */
+.full-width {
+  width: 100%;
+}
+
+/* Botón de iniciar sesión */
+button {
+  height: 45px;
+  font-size: var(--tamanio-subtitulo);
+  margin-top: var(--espaciado-pequeño);
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: var(--tamanio-texto);
+  text-align: center;
+}

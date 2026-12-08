@@ -1,0 +1,78 @@
+/* Contenedor principal de bienvenida */
+.bienvenida-container {
+  padding: var(--espaciado-grande);
+}
+
+/* Sección de saludo */
+.saludo {
+  margin-bottom: var(--espaciado-grande);
+}
+
+.saludo h1 {
+  font-size: var(--tamanio-titulo);
+  color: var(--color-primario-oscuro);
+  font-weight: bold;
+}
+
+.saludo p {
+  font-size: var(--tamanio-texto);
+  color: var(--color-texto-claro);
+  margin-top: var(--espaciado-pequeño);
+}
+
+/* Grid de tarjetas de estadísticas */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--espaciado-grande);
+  margin-top: var(--espaciado-grande);
+}
+
+/* Tarjeta individual */
+.stat-card {
+  border-radius: var(--radio-borde) !important;
+  box-shadow: var(--sombra-card) !important;
+  text-align: center;
+  padding: var(--espaciado-grande);
+  transition: transform 0.2s;
+}
+
+/* Efecto hover en las tarjetas */
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15) !important;
+}
+
+/* Icono de cada tarjeta */
+.stat-card mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--espaciado-medio);
+}
+
+/* Número grande de estadística */
+.stat-card h2 {
+  font-size: 42px;
+  font-weight: bold;
+  margin: var(--espaciado-pequeño) 0;
+}
+
+/* Descripción de la estadística */
+.stat-card p {
+  font-size: var(--tamanio-texto);
+  color: var(--color-texto-claro);
+}
+
+/* Colores individuales por tarjeta */
+.ventas mat-icon { color: var(--color-primario); }
+.ventas h2 { color: var(--color-primario); }
+
+.productos mat-icon { color: #e67e22; }
+.productos h2 { color: #e67e22; }
+
+.clientes mat-icon { color: #2980b9; }
+.clientes h2 { color: #2980b9; }
+
+.suministros mat-icon { color: #8e44ad; }
+.suministros h2 { color: #8e44ad; }

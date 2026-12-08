@@ -1,0 +1,202 @@
+<mat-toolbar class="toolbar">
+  <button mat-icon-button (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="titulo">CEAB — Sistema de Gestión</span>
+
+  <span class="spacer"></span>
+
+  <mat-icon>person</mat-icon>
+  <span class="usuario">{{ usuario?.nombre_completo || usuario?.usuario || 'Usuario' }}</span>
+
+  <button mat-icon-button (click)="cerrarSesion()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav [opened]="menuAbierto" mode="side" class="sidenav">
+    <div class="menu-header">
+      <h3>🌿 CEAB</h3>
+      <p>Sistema de Gestión</p>
+    </div>
+
+    <mat-nav-list>
+      <a
+        *ngIf="usuario?.modulos?.usuarios"
+        mat-list-item
+        routerLink="/dashboard/usuarios"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Usuarios</span>
+      </a>
+
+      <a
+        *ngIf="usuario?.modulos?.proveedores"
+        mat-list-item
+        routerLink="/dashboard/proveedores"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>local_shipping</mat-icon>
+        <span matListItemTitle>Proveedores</span>
+      </a>
+
+      <a
+        *ngIf="usuario?.modulos?.suministros"
+        mat-list-item
+        routerLink="/dashboard/suministros"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>inventory_2</mat-icon>
+        <span matListItemTitle>Suministros</span>
+      </a>
+
+      <a
+        *ngIf="usuario?.modulos?.productos"
+        mat-list-item
+        routerLink="/dashboard/productos"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>bakery_dining</mat-icon>
+        <span matListItemTitle>Productos</span>
+      </a>
+
+      <a
+        *ngIf="usuario?.modulos?.clientes"
+        mat-list-item
+        routerLink="/dashboard/clientes"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>groups</mat-icon>
+        <span matListItemTitle>Clientes</span>
+      </a>
+
+      <a
+        *ngIf="usuario?.modulos?.ventas"
+        mat-list-item
+        routerLink="/dashboard/ventas"
+        routerLinkActive="active-link"
+      >
+        <mat-icon matListItemIcon>point_of_sale</mat-icon>
+        <span matListItemTitle>Ventas</span>
+      </a>
+
+      <div
+        *ngIf="
+          usuario?.modulos?.rep_ventas ||
+          usuario?.modulos?.rep_ventas_usuario ||
+          usuario?.modulos?.rep_almacen ||
+          usuario?.modulos?.rep_mermas ||
+          usuario?.modulos?.rep_productos ||
+          usuario?.modulos?.rep_proveedores ||
+          usuario?.modulos?.rep_caja ||
+          usuario?.modulos?.rep_usuarios
+        "
+        class="reportes-grupo"
+      >
+        <!-- HEADER DEL ACORDEÓN -->
+        <div class="reportes-header-item" (click)="toggleReportes()">
+          <mat-icon>bar_chart</mat-icon>
+          <span>Reportes</span>
+
+          <!-- Flecha animada -->
+          <mat-icon
+            style="margin-left: auto; transition: 0.3s"
+            [style.transform]="reportesAbierto ? 'rotate(90deg)' : 'rotate(0deg)'"
+          >
+            chevron_right
+          </mat-icon>
+        </div>
+
+        <!-- SUBLISTA ACORDEÓN -->
+        <div class="reportes-sublist" [ngClass]="reportesAbierto ? 'abierto' : 'cerrado'">
+          <a
+            *ngIf="usuario?.modulos?.rep_ventas"
+            mat-list-item
+            routerLink="/dashboard/reportes/ventas"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Ventas e Ingresos</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_ventas_usuario"
+            mat-list-item
+            routerLink="/dashboard/reportes/vendedores"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Desempeño Vendedores</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_almacen"
+            mat-list-item
+            routerLink="/dashboard/reportes/almacen"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Stock e Insumos</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_mermas"
+            mat-list-item
+            routerLink="/dashboard/reportes/mermas"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Mermas y Desperdicios</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_productos"
+            mat-list-item
+            routerLink="/dashboard/reportes/productos"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Rotación de Productos</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_proveedores"
+            mat-list-item
+            routerLink="/dashboard/reportes/proveedores"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Compras a Proveedores</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_caja"
+            mat-list-item
+            routerLink="/dashboard/reportes/caja"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Arqueos y Caja</span>
+          </a>
+
+          <a
+            *ngIf="usuario?.modulos?.rep_usuarios"
+            mat-list-item
+            routerLink="/dashboard/reportes/auditoria"
+            routerLinkActive="active-link"
+            (click)="cerrarReportes()"
+          >
+            <span matListItemTitle>Seguridad y Logs</span>
+          </a>
+        </div>
+      </div>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content class="contenido">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

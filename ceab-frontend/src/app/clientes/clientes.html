@@ -1,0 +1,166 @@
+<div class="contenedor">
+
+  <!-- Mensajes -->
+  <div *ngIf="mensaje" class="mensaje-exito">{{ mensaje }}</div>
+  <div *ngIf="error" class="mensaje-error">{{ error }}</div>
+
+  <!-- Tarjeta principal -->
+  <mat-card class="tarjeta-seccion">
+    <mat-card-header>
+      <mat-card-title>Gestión de Clientes</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <!-- Formulario cliente -->
+      <div class="seccion">
+        <h2>{{ editando ? 'Editar Cliente' : 'Crear Nuevo Cliente' }}</h2>
+
+        <form class="formulario"
+              (ngSubmit)="editando ? actualizarCliente() : crearCliente()"
+              #clienteForm="ngForm">
+
+          <!-- Nombre + Tipo -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-grande">
+              <mat-label>Nombre del Cliente</mat-label>
+              <input matInput [(ngModel)]="nuevoCliente.nombre"
+                     name="nombre" required maxlength="100"
+                     placeholder="Ej. María Pérez">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Tipo de Cliente</mat-label>
+              <mat-select [(ngModel)]="nuevoCliente.tipo_cliente" name="tipo_cliente">
+                <mat-option value="particular">Particular</mat-option>
+                <mat-option value="negocio">Negocio</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Nombre negocio (solo si tipo negocio) -->
+          <div class="fila-campos" *ngIf="nuevoCliente.tipo_cliente === 'negocio'">
+            <mat-form-field appearance="outline" class="campo-completo">
+              <mat-label>Nombre del Negocio</mat-label>
+              <input matInput [(ngModel)]="nuevoCliente.nombre_negocio"
+                     name="nombre_negocio" maxlength="100"
+                     placeholder="Ej. Panadería El Trigal">
+            </mat-form-field>
+          </div>
+
+          <!-- Teléfono + Email -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Teléfono</mat-label>
+              <input matInput [(ngModel)]="nuevoCliente.telefono"
+                     name="telefono" maxlength="20"
+                     placeholder="Ej. 600 123 456">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" [(ngModel)]="nuevoCliente.email"
+                     name="email" maxlength="100"
+                     placeholder="cliente@ejemplo.com">
+            </mat-form-field>
+          </div>
+
+          <!-- Dirección + NIT/CI -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-grande">
+              <mat-label>Dirección</mat-label>
+              <input matInput [(ngModel)]="nuevoCliente.direccion"
+                     name="direccion" maxlength="200"
+                     placeholder="Calle, número, ciudad...">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>NIT / CI</mat-label>
+              <input matInput [(ngModel)]="nuevoCliente.nit_ci"
+                     name="nit_ci" maxlength="20"
+                     placeholder="Opcional">
+            </mat-form-field>
+          </div>
+
+          <!-- Estado -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Estado</mat-label>
+              <mat-select [(ngModel)]="nuevoCliente.estado" name="estado">
+                <mat-option [value]="true">Activo</mat-option>
+                <mat-option [value]="false">Inactivo</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Botones -->
+          <div class="botones-contenedor">
+            <button mat-raised-button color="primary" type="submit"
+                    [disabled]="cargando || !nuevoCliente.nombre">
+              <mat-icon>{{ editando ? 'save' : 'add' }}</mat-icon>
+              {{ editando ? 'Actualizar' : 'Guardar Cliente' }}
+            </button>
+            <button *ngIf="editando" mat-stroked-button type="button"
+                    (click)="cancelarEdicion()" [disabled]="cargando">
+              Cancelar
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Tabla clientes -->
+      <div class="seccion">
+        <h2>Clientes Registrados</h2>
+
+        <div *ngIf="cargandoDatos" class="cargando">Cargando clientes...</div>
+
+        <p *ngIf="!cargandoDatos && clientes.length === 0" class="sin-datos">
+          No hay clientes registrados en el sistema.
+        </p>
+
+        <table class="tabla" *ngIf="!cargandoDatos && clientes.length > 0">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Negocio</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th style="text-align: center;">Estado</th>
+              <th style="text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of clientes">
+              <td><strong>{{ c.nombre }}</strong></td>
+              <td>{{ c.tipo_cliente === 'negocio' ? 'Negocio' : 'Particular' }}</td>
+              <td>{{ c.nombre_negocio || '—' }}</td>
+              <td>{{ c.telefono || '—' }}</td>
+              <td>{{ c.email || '—' }}</td>
+              <td style="text-align: center;">
+                <span class="badge" [ngClass]="c.estado ? 'badge-activo' : 'badge-inactivo'">
+                  {{ c.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td style="text-align: center;">
+                <div style="display: flex; gap: 4px; justify-content: center;">
+                  <button mat-icon-button color="primary"
+                          (click)="seleccionarCliente(c)" [disabled]="cargando">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button mat-icon-button color="warn"
+                          (click)="eliminarCliente(c)" [disabled]="cargando">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+</div>

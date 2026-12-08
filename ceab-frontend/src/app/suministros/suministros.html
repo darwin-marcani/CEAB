@@ -1,0 +1,349 @@
+<div class="contenedor">
+
+  <!-- Mensajes -->
+  <div *ngIf="mensaje" class="mensaje-exito">{{ mensaje }}</div>
+  <div *ngIf="error" class="mensaje-error">{{ error }}</div>
+
+  <!-- Tarjeta principal -->
+  <mat-card class="tarjeta-seccion">
+    <mat-card-header>
+      <mat-card-title>
+        {{ editando ? 'Editar Suministro' : 'Nuevo Suministro' }}
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <!-- Formulario -->
+      <div class="seccion">
+        <h2>{{ editando ? 'Editar Suministro' : 'Crear Nuevo Suministro' }}</h2>
+
+        <form class="formulario"
+              (ngSubmit)="editando ? actualizarSuministro() : crearSuministro()"
+              #suministroForm="ngForm">
+
+          <!-- Nombre + Estado -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-grande">
+              <mat-label>Nombre del Suministro</mat-label>
+              <input matInput [(ngModel)]="nuevoSuministro.nombre"
+                     name="nombre" required maxlength="100"
+                     placeholder="Ej. Salsa de Tomate Base">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Estado</mat-label>
+              <mat-select [(ngModel)]="nuevoSuministro.estado" name="estado">
+                <mat-option [value]="true">Activo</mat-option>
+                <mat-option [value]="false">Inactivo</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Descripción -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-completo">
+              <mat-label>Descripción</mat-label>
+              <textarea matInput [(ngModel)]="nuevoSuministro.descripcion"
+                        name="descripcion" rows="2"
+                        placeholder="Detalles u observaciones del suministro..."></textarea>
+            </mat-form-field>
+          </div>
+
+          <!-- Proveedor + Empaque -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-grande">
+              <mat-label>Proveedor</mat-label>
+              <mat-select [(ngModel)]="nuevoSuministro.proveedor_id" name="proveedor_id">
+                <mat-option [value]="null">-- Seleccionar Proveedor (Opcional) --</mat-option>
+                <mat-option *ngFor="let p of proveedores" [value]="p.id">
+                  {{ p.nombre }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Tipo de Empaque</mat-label>
+              <mat-select [(ngModel)]="nuevoSuministro.empaque_id" name="empaque_id">
+                <mat-option [value]="null">-- Seleccionar Empaque (Opcional) --</mat-option>
+                <mat-option *ngFor="let e of empaques" [value]="e.id">
+                  {{ e.nombre }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Unidad + Stock + Precio -->
+          <div class="fila-campos">
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Unidad de Medida</mat-label>
+              <mat-select [(ngModel)]="nuevoSuministro.unidad_medida_id" name="unidad_medida_id">
+                <mat-option [value]="null">-- Seleccionar Unidad (Opcional) --</mat-option>
+                <mat-option *ngFor="let u of unidadesMedida" [value]="u.id">
+                  {{ u.nombre }} ({{ u.abreviatura }})
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Stock Actual</mat-label>
+              <input matInput type="number" [(ngModel)]="nuevoSuministro.stock_actual"
+                     name="stock_actual" min="0" [disabled]="editando">
+              <mat-hint *ngIf="editando">Use Entrada o Salida para mover stock</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Stock Mínimo</mat-label>
+              <input matInput type="number" [(ngModel)]="nuevoSuministro.stock_minimo"
+                     name="stock_minimo" min="0">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Precio Unitario</mat-label>
+              <span matPrefix>€&nbsp;</span>
+              <input matInput type="number" [(ngModel)]="nuevoSuministro.precio_unitario"
+                     name="precio_unitario" min="0" step="0.01">
+            </mat-form-field>
+
+          </div>
+
+          <!-- Imagen -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-completo">
+              <mat-label>URL de la Imagen</mat-label>
+              <input matInput type="url" [(ngModel)]="nuevoSuministro.imagen_url"
+                     name="imagen_url" maxlength="500"
+                     placeholder="https://ejemplo.com/imagen.jpg">
+            </mat-form-field>
+          </div>
+
+          <!-- Botones -->
+          <div class="botones-contenedor">
+            <button mat-raised-button color="primary" type="submit"
+                    [disabled]="cargando || !nuevoSuministro.nombre">
+              <mat-icon>{{ editando ? 'save' : 'add' }}</mat-icon>
+              {{ editando ? 'Actualizar' : 'Guardar Suministro' }}
+            </button>
+
+            <button *ngIf="editando" mat-stroked-button type="button"
+                    (click)="cancelarEdicion()" [disabled]="cargando">
+              Cancelar
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- Movimiento de stock -->
+      <div class="seccion movimiento-panel" *ngIf="tipoMovimiento && suministroMovimiento">
+        <div class="movimiento-header">
+          <div>
+            <h2>
+              {{ tipoMovimiento === 'entrada' ? 'Registrar Entrada' : 'Registrar Salida' }}
+            </h2>
+            <p>
+              {{ suministroMovimiento.nombre }} · Stock actual:
+              <strong>{{ suministroMovimiento.stock_actual }}</strong>
+              <span *ngIf="suministroMovimiento.unidadMedida">
+                {{ suministroMovimiento.unidadMedida.abreviatura }}
+              </span>
+            </p>
+          </div>
+
+          <button mat-icon-button type="button" (click)="cancelarMovimiento()" [disabled]="cargando">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <form *ngIf="tipoMovimiento === 'entrada'"
+              class="formulario movimiento-form"
+              (ngSubmit)="registrarEntrada()">
+          <mat-form-field appearance="outline">
+            <mat-label>Cantidad que ingresa</mat-label>
+            <input matInput type="number" name="entradaCantidad"
+                   [(ngModel)]="nuevaEntrada.cantidad" min="0.01" step="0.01" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Proveedor</mat-label>
+            <mat-select name="entradaProveedor" [(ngModel)]="nuevaEntrada.proveedor_id">
+              <mat-option [value]="null">Sin proveedor</mat-option>
+              <mat-option *ngFor="let p of proveedores" [value]="p.id">
+                {{ p.nombre }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Precio unitario</mat-label>
+            <span matPrefix>€&nbsp;</span>
+            <input matInput type="number" name="entradaPrecio"
+                   [(ngModel)]="nuevaEntrada.precio_unitario" min="0" step="0.01">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de compra</mat-label>
+            <input matInput type="date" name="entradaFechaCompra"
+                   [(ngModel)]="nuevaEntrada.fecha_compra" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de vencimiento</mat-label>
+            <input matInput type="date" name="entradaFechaVencimiento"
+                   [(ngModel)]="nuevaEntrada.fecha_vencimiento">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo-completo">
+            <mat-label>Observaciones</mat-label>
+            <textarea matInput name="entradaObservaciones"
+                      [(ngModel)]="nuevaEntrada.observaciones" rows="2"></textarea>
+          </mat-form-field>
+
+          <div class="botones-contenedor campo-completo">
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon>add</mat-icon>
+              Registrar entrada
+            </button>
+            <button mat-stroked-button type="button" (click)="cancelarMovimiento()" [disabled]="cargando">
+              Cancelar
+            </button>
+          </div>
+        </form>
+
+        <form *ngIf="tipoMovimiento === 'salida'"
+              class="formulario movimiento-form"
+              (ngSubmit)="registrarSalida()">
+          <mat-form-field appearance="outline">
+            <mat-label>Cantidad que sale</mat-label>
+            <input matInput type="number" name="salidaCantidad"
+                   [(ngModel)]="nuevaSalida.cantidad" min="0.01" step="0.01" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Motivo</mat-label>
+            <mat-select name="salidaMotivo" [(ngModel)]="nuevaSalida.motivo">
+              <mat-option value="produccion">Producción</mat-option>
+              <mat-option value="merma">Merma</mat-option>
+              <mat-option value="devolucion">Devolución</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Monto devuelto</mat-label>
+            <span matPrefix>€&nbsp;</span>
+            <input matInput type="number" name="salidaMonto"
+                   [(ngModel)]="nuevaSalida.monto_devuelto" min="0" step="0.01">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Fecha de salida</mat-label>
+            <input matInput type="date" name="salidaFecha"
+                   [(ngModel)]="nuevaSalida.fecha_salida" required>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="campo-completo">
+            <mat-label>Observaciones</mat-label>
+            <textarea matInput name="salidaObservaciones"
+                      [(ngModel)]="nuevaSalida.observaciones" rows="2"></textarea>
+          </mat-form-field>
+
+          <div class="botones-contenedor campo-completo">
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon>remove</mat-icon>
+              Registrar salida
+            </button>
+            <button mat-stroked-button type="button" (click)="cancelarMovimiento()" [disabled]="cargando">
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabla -->
+      <div class="seccion">
+        <h2>Suministros en Inventario</h2>
+
+        <div *ngIf="cargandoDatos" class="cargando">Cargando existencias de suministros...</div>
+
+        <p *ngIf="!cargandoDatos && suministros.length === 0" class="sin-datos">
+          No hay suministros registrados en el sistema.
+        </p>
+
+        <table class="tabla" *ngIf="!cargandoDatos && suministros.length > 0">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Proveedor</th>
+              <th>Empaque / Unidad</th>
+              <th style="text-align: right;">Stock</th>
+              <th style="text-align: right;">Min</th>
+              <th style="text-align: right;">Precio</th>
+              <th style="text-align: center;">Estado</th>
+              <th style="text-align: center;">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let s of suministros">
+              <td><strong>{{ s.nombre }}</strong></td>
+
+              <td class="celda-descripcion" [title]="s.descripcion || ''">
+                {{ s.descripcion || 'Sin descripción' }}
+              </td>
+
+              <td>{{ s.proveedor?.nombre || '—' }}</td>
+
+              <td>
+                {{ s.empaque?.nombre || '—' }}
+                <span *ngIf="s.unidadMedida">/ {{ s.unidadMedida.abreviatura }}</span>
+              </td>
+
+              <td style="text-align: right;">{{ s.stock_actual }}</td>
+              <td style="text-align: right; color: #777;">{{ s.stock_minimo }}</td>
+              <td style="text-align: right;">{{ s.precio_unitario | number:'1.2-2' }}€</td>
+
+              <td style="text-align: center;">
+                <span class="badge"
+                      [ngClass]="s.estado ? 'badge-activo' : 'badge-inactivo'">
+                  {{ s.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+
+              <td style="text-align: center;">
+                <div style="display: flex; gap: 4px; justify-content: center;">
+                  <button mat-icon-button color="primary"
+                          (click)="seleccionarSuministro(s)" [disabled]="cargando">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+
+                  <button mat-icon-button color="primary"
+                          (click)="abrirMovimiento('entrada', s)" [disabled]="cargando || !s.estado"
+                          title="Registrar entrada">
+                    <mat-icon>add_circle</mat-icon>
+                  </button>
+
+                  <button mat-icon-button
+                          (click)="abrirMovimiento('salida', s)" [disabled]="cargando || !s.estado"
+                          title="Registrar salida">
+                    <mat-icon>remove_circle</mat-icon>
+                  </button>
+
+                  <button mat-icon-button color="warn"
+                          (click)="eliminarSuministro(s)" [disabled]="cargando">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+
+</div>

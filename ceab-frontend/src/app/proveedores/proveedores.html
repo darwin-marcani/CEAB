@@ -1,0 +1,147 @@
+<div class="contenedor">
+  <mat-card class="tarjeta-seccion">
+    <mat-card-header>
+      <mat-card-title>Gestión de Proveedores</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+
+      <!-- Mensaje de éxito -->
+      <div *ngIf="mensaje" class="mensaje-exito">{{ mensaje }}</div>
+
+      <!-- Mensaje de error -->
+      <div *ngIf="error" class="mensaje-error">{{ error }}</div>
+
+      <!-- ─── Formulario Crear / Editar ─────────────────────────────────── -->
+      <div class="seccion">
+        <h2>{{ editando ? 'Editar Proveedor' : 'Crear Nuevo Proveedor' }}</h2>
+
+        <form (ngSubmit)="editando ? actualizarProveedor() : crearProveedor()" class="formulario">
+
+          <!-- Fila 1: Nombre y Contacto -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Nombre del proveedor</mat-label>
+              <input matInput name="nombre" [(ngModel)]="nuevoProveedor.nombre"
+                     placeholder="Ej: Distribuidora Central" required>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Persona de contacto</mat-label>
+              <input matInput name="contacto" [(ngModel)]="nuevoProveedor.contacto"
+                     placeholder="Ej: Juan Pérez">
+            </mat-form-field>
+          </div>
+
+          <!-- Fila 2: Teléfono y Correo -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Teléfono</mat-label>
+              <input matInput name="telefono" [(ngModel)]="nuevoProveedor.telefono"
+                     placeholder="Ej: 71234567">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-medio">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput type="email" name="correo" [(ngModel)]="nuevoProveedor.correo"
+                     placeholder="correo@ejemplo.com">
+            </mat-form-field>
+          </div>
+
+          <!-- Fila 3: Dirección y Estado -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-grande">
+              <mat-label>Dirección</mat-label>
+              <input matInput name="direccion" [(ngModel)]="nuevoProveedor.direccion"
+                     placeholder="Ej: Av. Principal 456">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="campo-pequeno">
+              <mat-label>Estado</mat-label>
+              <mat-select name="estado" [(ngModel)]="nuevoProveedor.estado">
+                <mat-option [value]="true">Activo</mat-option>
+                <mat-option [value]="false">Inactivo</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- Fila 4: Descripción de suministros -->
+          <div class="fila-campos">
+            <mat-form-field appearance="outline" class="campo-completo">
+              <mat-label>Descripción de suministros que provee</mat-label>
+              <textarea matInput name="descripcion_suministros"
+                        [(ngModel)]="nuevoProveedor.descripcion_suministros"
+                        placeholder="Ej: Harina, azúcar, levadura y mantequilla industrial"
+                        rows="3">
+              </textarea>
+            </mat-form-field>
+          </div>
+
+          <!-- Botones de acción -->
+          <div class="botones-contenedor">
+            <button mat-raised-button color="primary" type="submit" [disabled]="cargando">
+              <mat-icon>{{ editando ? 'save' : 'add_business' }}</mat-icon>
+              {{ cargando ? 'Guardando...' : (editando ? 'Guardar cambios' : 'Crear proveedor') }}
+            </button>
+            <button *ngIf="editando" mat-stroked-button color="basic" type="button"
+                    [disabled]="cargando" (click)="cancelarEdicion()">
+              Cancelar
+            </button>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- ─── Tabla de Proveedores ───────────────────────────────────────── -->
+      <div class="seccion">
+        <h2>Proveedores Registrados</h2>
+
+        <div *ngIf="cargandoDatos" class="cargando">Cargando proveedores...</div>
+
+        <table *ngIf="!cargandoDatos && proveedores.length > 0" class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Contacto</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+              <th>Suministros</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let proveedor of proveedores">
+              <td>{{ proveedor.nombre }}</td>
+              <td>{{ proveedor.contacto || '-' }}</td>
+              <td>{{ proveedor.telefono || '-' }}</td>
+              <td>{{ proveedor.correo || '-' }}</td>
+              <td class="celda-descripcion">{{ proveedor.descripcion_suministros || '-' }}</td>
+              <td>
+                <span class="badge" [class.badge-activo]="proveedor.estado"
+                                    [class.badge-inactivo]="!proveedor.estado">
+                  {{ proveedor.estado ? 'Activo' : 'Inactivo' }}
+                </span>
+              </td>
+              <td>
+                <button mat-icon-button color="primary"
+                        (click)="seleccionarProveedor(proveedor)" title="Editar">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn"
+                        (click)="eliminarProveedor(proveedor)" title="Eliminar">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p *ngIf="!cargandoDatos && proveedores.length === 0" class="sin-datos">
+          No hay proveedores registrados
+        </p>
+
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

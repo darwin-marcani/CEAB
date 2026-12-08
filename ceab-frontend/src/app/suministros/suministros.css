@@ -1,0 +1,231 @@
+/* =============================================
+   SUMINISTROS - Estilos del módulo
+   Usa variables globales de styles.css
+============================================= */
+
+.contenedor {
+  padding: var(--espaciado-grande);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ─── Tarjeta ───────────────────────────────────────────────────────────── */
+
+.tarjeta-seccion {
+  box-shadow: var(--sombra-card);
+  border-radius: var(--radio-borde);
+}
+
+.tarjeta-seccion mat-card-header {
+  margin-bottom: var(--espaciado-grande);
+  border-bottom: 2px solid var(--color-primario);
+  padding-bottom: var(--espaciado-medio);
+}
+
+.tarjeta-seccion mat-card-title {
+  font-size: var(--tamanio-titulo);
+  color: var(--color-primario-oscuro);
+}
+
+/* ─── Secciones ─────────────────────────────────────────────────────────── */
+
+.seccion {
+  margin-bottom: var(--espaciado-grande);
+  padding-bottom: var(--espaciado-grande);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.seccion:last-child {
+  border-bottom: none;
+}
+
+.seccion h2 {
+  color: var(--color-primario-oscuro);
+  font-size: var(--tamanio-subtitulo);
+  margin-bottom: var(--espaciado-medio);
+}
+
+/* ─── Formulario ─────────────────────────────────────────────────────────── */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-medio);
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espaciado-medio);
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo-grande,
+.campo-medio,
+.campo-pequeno {
+  width: 100%;
+}
+
+/* ─── Mensajes ───────────────────────────────────────────────────────────── */
+
+.mensaje-exito {
+  background-color: #e8f5ee;
+  color: #2e7d32;
+  padding: var(--espaciado-medio);
+  border-radius: var(--radio-borde);
+  border-left: 4px solid #4caf50;
+  margin-bottom: var(--espaciado-medio);
+}
+
+.mensaje-error {
+  background-color: #fdecea;
+  color: #d32f2f;
+  padding: var(--espaciado-medio);
+  border-radius: var(--radio-borde);
+  border-left: 4px solid #f44336;
+  margin-bottom: var(--espaciado-medio);
+}
+
+.cargando {
+  text-align: center;
+  padding: var(--espaciado-grande);
+  color: var(--color-texto-claro);
+  font-style: italic;
+}
+
+/* ─── Botones ────────────────────────────────────────────────────────────── */
+
+.botones-contenedor {
+  display: flex;
+  gap: var(--espaciado-pequeño);
+  margin-top: var(--espaciado-medio);
+}
+
+.botones-contenedor button {
+  flex: 1;
+}
+
+/* ─── Movimientos de stock ───────────────────────────────────────────────── */
+
+.movimiento-panel {
+  background: #f7fbf8;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: var(--espaciado-grande);
+}
+
+.movimiento-header {
+  align-items: flex-start;
+  display: flex;
+  gap: var(--espaciado-medio);
+  justify-content: space-between;
+  margin-bottom: var(--espaciado-medio);
+}
+
+.movimiento-header p {
+  color: var(--color-texto-claro);
+  margin-top: 4px;
+}
+
+.movimiento-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(160px, 1fr));
+}
+
+/* ─── Tabla ──────────────────────────────────────────────────────────────── */
+
+.tabla {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: var(--espaciado-medio);
+}
+
+.tabla thead {
+  background-color: var(--color-primario);
+  color: white;
+}
+
+.tabla th {
+  padding: var(--espaciado-medio);
+  text-align: left;
+  font-weight: 700;
+}
+
+.tabla td {
+  padding: var(--espaciado-medio);
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto);
+}
+
+.tabla tbody tr:hover {
+  background-color: var(--color-secundario);
+}
+
+.tabla button mat-icon {
+  margin-right: 0;
+}
+
+.celda-descripcion {
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Badge ─────────────────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--radio-borde);
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+}
+
+.badge-activo {
+  background-color: var(--color-exito);
+}
+
+.badge-inactivo {
+  background-color: var(--color-error);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 900px) {
+  .fila-campos,
+  .movimiento-form {
+    grid-template-columns: 1fr;
+  }
+
+  .tabla {
+    font-size: 14px;
+  }
+
+  .tabla th,
+  .tabla td {
+    padding: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contenedor {
+    padding: var(--espaciado-medio);
+  }
+
+  .seccion h2 {
+    font-size: calc(var(--tamanio-subtitulo) * 0.8);
+  }
+
+  .botones-contenedor {
+    flex-direction: column;
+  }
+
+  .botones-contenedor button {
+    width: 100%;
+  }
+}

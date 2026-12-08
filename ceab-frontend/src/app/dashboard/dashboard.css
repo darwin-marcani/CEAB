@@ -1,0 +1,161 @@
+/* ==========================================================================
+   BARRA SUPERIOR (TOOLBAR) - Manteniendo tu configuración fija
+   ========================================================================== */
+.toolbar {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  height: var(--alto-toolbar);
+  background-color: var(--color-primario-oscuro) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.titulo {
+  font-size: var(--tamanio-subtitulo);
+  font-weight: bold;
+  margin-left: var(--espaciado-pequeño);
+  color: var(--color-secundario);
+  letter-spacing: 1px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.usuario {
+  margin: 0 var(--espaciado-pequeño);
+  font-size: var(--tamanio-texto);
+  color: var(--color-secundario);
+}
+
+/* ==========================================================================
+   CONTENEDOR Y MENÚ LATERAL (SIDENAV)
+   ========================================================================== */
+.sidenav-container {
+  height: 100vh;
+  margin-top: var(--alto-toolbar);
+}
+
+.sidenav {
+  width: var(--ancho-menu);
+  background-color: var(--color-secundario);
+  border-right: 2px solid var(--color-borde);
+  overflow-y: auto; /* 💡 Recomendación para evitar desbordes con muchos reportes */
+}
+
+.menu-header {
+  padding: var(--espaciado-grande) var(--espaciado-medio);
+  background-color: var(--color-primario-claro);
+  border-bottom: 2px solid var(--color-borde);
+  text-align: center;
+}
+
+.menu-header h3 {
+  color: var(--color-primario-oscuro);
+  font-size: var(--tamanio-subtitulo);
+  font-weight: bold;
+}
+
+.menu-header p {
+  color: var(--color-texto-claro);
+  font-size: var(--tamanio-pequeño);
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   ITEMS DEL MENÚ (ANGULAR MATERIAL ELEMENTOS)
+   ========================================================================== */
+mat-nav-list a[mat-list-item], 
+mat-list-item {
+  border-radius: var(--radio-borde) !important;
+  margin: 4px var(--espaciado-pequeño) !important;
+  color: var(--color-texto) !important;
+  transition: all 0.2s ease;
+}
+
+/* Efecto Hover original */
+mat-nav-list a[mat-list-item]:hover,
+mat-list-item:hover {
+  background-color: var(--color-primario-claro) !important;
+  color: var(--color-primario-oscuro) !important;
+}
+
+/* 🌟 Estado Activo (Para resaltar dónde está parado el usuario) */
+.active-link {
+  background-color: var(--color-primario) !important;
+  color: var(--color-secundario) !important;
+  font-weight: bold;
+}
+
+/* Forzar que los iconos cambien a blanco si el ítem está activo */
+.active-link mat-icon {
+  color: var(--color-secundario) !important;
+}
+
+/* Iconos globales del menú */
+mat-icon {
+  color: var(--color-primario);
+}
+
+/* ==========================================================================
+   🌟 NUEVA SECCIÓN DE REPORTES AVANZADOS (Alineada a tus estilos)
+   ========================================================================== */
+.reportes-grupo {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--espaciado-medio);
+}
+
+/* Ítem separador/Título "Reportes" */
+.reportes-header-item {
+  display: flex;
+  align-items: center;
+  gap: var(--espaciado-medio);
+  padding: var(--espaciado-pequeño) calc(var(--espaciado-pequeño) * 2);
+  color: var(--color-texto-claro);
+  font-size: var(--tamanio-pequeño);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.reportes-header-item mat-icon {
+  color: var(--color-texto-claro);
+}
+
+/* Contenedor indentado con línea guía de subordinación */
+.reportes-sublist {
+  display: flex;
+  flex-direction: column;
+  border-left: 2px solid var(--color-borde);
+  margin-left: calc(var(--espaciado-grande) + 4px);
+  padding-left: 4px;
+}
+
+/* Ajuste sutil para que los sub-reportes se vean más compactos y elegantes */
+.reportes-sublist a[mat-list-item] {
+  margin: 2px var(--espaciado-pequeño) !important;
+}
+
+/* ==========================================================================
+   CONTENIDO PRINCIPAL
+   ========================================================================== */
+.contenido {
+  padding: var(--espaciado-grande);
+  background-color: var(--color-fondo);
+  min-height: 100%;
+}
+
+/* ACORDEÓN REPORTES */
+.reportes-sublist {
+  transition: max-height 0.3s ease;
+  overflow: hidden;
+}
+
+.reportes-sublist.cerrado {
+  max-height: 0;
+}
+
+.reportes-sublist.abierto {
+  max-height: 500px; /* suficiente para todos los subitems */
+}

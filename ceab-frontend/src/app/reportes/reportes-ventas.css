@@ -1,0 +1,133 @@
+/* =============================================
+   REPORTES VENTAS - Estilos del módulo
+   Usa variables globales de styles.css
+============================================= */
+
+.contenedor {
+  padding: var(--espaciado-grande);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ─── Tarjeta ───────────────────────────────────────────────────────────── */
+
+.tarjeta-seccion {
+  box-shadow: var(--sombra-card);
+  border-radius: var(--radio-borde);
+}
+
+.tarjeta-seccion mat-card-header {
+  margin-bottom: var(--espaciado-grande);
+  border-bottom: 2px solid var(--color-primario);
+  padding-bottom: var(--espaciado-medio);
+}
+
+.tarjeta-seccion mat-card-title {
+  font-size: var(--tamanio-titulo);
+  color: var(--color-primario-oscuro);
+}
+
+/* ─── Filtros ────────────────────────────────────────────────────────────── */
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr) auto auto;
+  gap: var(--espaciado-medio);
+  align-items: flex-end;
+  margin-bottom: var(--espaciado-grande);
+  padding: var(--espaciado-medio);
+  background-color: var(--color-primario-claro);
+  border-radius: var(--radio-borde);
+  border-left: 4px solid var(--color-primario);
+}
+
+.campo-medio {
+  width: 100%;
+}
+
+::ng-deep .filtros mat-form-field {
+  width: 100%;
+}
+
+.filtros button {
+  height: 40px;
+  min-width: 120px;
+}
+
+/* ─── Mensajes ───────────────────────────────────────────────────────────── */
+
+.mensaje-error {
+  background-color: #fdecea;
+  color: var(--color-error);
+  padding: var(--espaciado-medio);
+  border-radius: var(--radio-borde);
+  border-left: 4px solid var(--color-error);
+  margin-bottom: var(--espaciado-medio);
+}
+
+.mensaje-exito {
+  background-color: #e8f5ee;
+  color: var(--color-exito);
+  padding: var(--espaciado-medio);
+  border-radius: var(--radio-borde);
+  border-left: 4px solid var(--color-exito);
+  margin-bottom: var(--espaciado-medio);
+}
+
+/* ─── Resumen ────────────────────────────────────────────────────────────── */
+
+.resumen {
+  margin-bottom: var(--espaciado-grande);
+  display: flex;
+  gap: var(--espaciado-grande);
+  font-weight: 600;
+  font-size: var(--tamanio-subtitulo);
+  padding: var(--espaciado-medio);
+  background-color: var(--color-primario-claro);
+  border-radius: var(--radio-borde);
+  border-left: 4px solid var(--color-primario);
+}
+
+.resumen p {
+  margin: 0;
+  color: var(--color-primario-oscuro);
+}
+
+/* ─── Tabla ──────────────────────────────────────────────────────────────── */
+
+.tabla-reportes {
+  width: 100% !important;
+  margin-top: var(--espaciado-medio) !important;
+  border-collapse: collapse;
+}
+
+::ng-deep .tabla-reportes thead {
+  background-color: var(--color-primario) !important;
+}
+
+::ng-deep .tabla-reportes th {
+  background-color: var(--color-primario) !important;
+  color: var(--color-secundario) !important;
+  font-weight: 600 !important;
+  padding: var(--espaciado-medio) !important;
+  text-align: left !important;
+  border-bottom: 2px solid var(--color-primario-oscuro) !important;
+}
+
+::ng-deep .tabla-reportes td {
+  padding: var(--espaciado-medio) !important;
+  border-bottom: 1px solid var(--color-borde) !important;
+  color: var(--color-texto) !important;
+}
+
+::ng-deep .tabla-reportes tr:hover {
+  background-color: var(--color-primario-claro) !important;
+}
+
+::ng-deep .tabla-reportes tbody tr:nth-child(even) {
+  background-color: var(--color-fondo) !important;
+}
+
+::ng-deep .tabla-reportes tbody tr:nth-child(odd) {
+  background-color: var(--color-secundario) !important;
+}
