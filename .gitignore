@@ -2,3 +2,7 @@ ceab-backend/vendor/
 ceab-backend/.env
 ceab-frontend/node_modules/
 .env
+
+ceab-backend/scripts/
+docs/
+estructura_proyecto.txt
