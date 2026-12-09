@@ -7,7 +7,8 @@ Aplicación web desarrollada como proyecto de grado.
 - Productos y categorías
 - Suministros (entradas y salidas)
 - Proveedores y clientes
-- Ventas y reportes
+- Ventas
+- Reportes(en desarrollo)
 
 ## Tecnologías
 - **Frontend:** Angular, Angular Material
